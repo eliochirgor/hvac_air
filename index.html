@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1B2E">
+<title>Northpoint Heating & Air | Heating & AC Service in Philadelphia</title>
+<meta name="description" content="Sample website design for a Philadelphia heating and air conditioning company.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;-webkit-font-smoothing:antialiased;line-height:1.6;font-size:1.0625rem}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--focus,#2b7fff);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* sample badge */
+.demo{position:fixed;right:14px;bottom:14px;z-index:90;display:flex;align-items:center;gap:10px;background:#111;color:#fff;font:500 13px/1.3 system-ui,sans-serif;padding:8px 8px 8px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.demo a{color:#fff;font-weight:700;text-decoration:none}
+.demo button{background:#333;border:0;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;line-height:1}
+.tag-sample{display:inline-block;font:600 12px/1 system-ui,sans-serif;letter-spacing:.02em;padding:5px 9px;border:1px dashed currentColor;opacity:.75;border-radius:4px;vertical-align:middle}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;max-width:min(94vw,1100px);background:#111;color:#fff}
+dialog.lb::backdrop{background:rgba(0,0,0,.86)}
+dialog.lb img{max-height:80vh;max-width:100%;width:auto;margin:0 auto}
+dialog.lb p{margin:0;padding:12px 16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;font:500 15px system-ui,sans-serif}
+dialog.lb .nb{display:flex;gap:8px}
+dialog.lb button{background:#fff;color:#111;border:0;padding:8px 14px;cursor:pointer;font-weight:700}
+
+/* request form base */
+form.req{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.req .full{grid-column:1/-1}
+form.req label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.95rem}
+form.req input,form.req select,form.req textarea{font:inherit;font-weight:400;padding:12px 14px;border:1.5px solid #c4c4c4;background:#fff;color:#111;border-radius:var(--r,0)}
+form.req textarea{min-height:110px;resize:vertical}
+form.req .note{font-size:.88rem;opacity:.75;margin:0}
+form.req .ok{grid-column:1/-1;display:none;flex-direction:column;gap:8px}
+form.req .ok b{font-size:1.8rem;line-height:1.1}
+form.req.sent > :not(.ok){display:none}
+form.req.sent .ok{display:flex}
+@media (max-width:560px){form.req{grid-template-columns:1fr}}
+
+:root{--ink:#0B1B2E;--bg:#F4F6F9;--mut:#5B6B7E;--line:#DCE3EB;--cool:#1D6FE0;--warm:#F2622E;--acc:#1D6FE0;--focus:var(--acc);--r:12px}
+body{background:var(--bg);color:var(--ink);font-family:Sora,system-ui,sans-serif;font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--acc);cursor:pointer;background:none;color:inherit;transition:background .4s,border-color .4s}
+.btn.primary{background:var(--acc);color:#fff}
+.btn.white{border-color:#fff;color:#fff}
+.btn.white:hover{background:#fff;color:var(--ink)}
+.alert{background:var(--ink);color:#fff;text-align:center;font-size:.92rem;padding:9px 16px}
+.alert b{color:var(--acc);transition:color .4s}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.logo i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--cool),var(--warm),var(--cool));display:block}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+header .btn{padding:10px 18px}
+@media(max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+
+.hero{position:relative;color:#fff;overflow:hidden;background:var(--ink)}
+.hero .bg{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .6s}
+.hero .tint{position:absolute;inset:0;background:linear-gradient(100deg,rgba(11,27,46,.94) 0%,rgba(11,27,46,.8) 45%,color-mix(in srgb,var(--acc) 35%,rgba(11,27,46,.35)) 100%);transition:background .5s}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:min(86vh,780px);padding-top:56px;padding-bottom:56px}
+.mode{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;background:rgba(255,255,255,.12);padding:7px 14px;border-radius:999px}
+.mode i{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent);transition:background .4s}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);line-height:1;letter-spacing:-.04em;font-weight:800;margin:22px 0 20px;min-height:2em}
+.hero .lede{font-size:1.12rem;color:rgba(255,255,255,.82);max-width:30em;margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;font-size:.9rem;font-weight:600}
+.chips .st{color:#FFC94A;letter-spacing:1px}
+
+.dial-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.dial{width:min(380px,80vw);aspect-ratio:1;position:relative;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.22),rgba(255,255,255,.06) 60%);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 30px 80px -20px rgba(0,0,0,.6);touch-action:none;cursor:grab}
+.dial:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial .read{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.dial .t{font-size:clamp(4rem,10vw,6.4rem);font-weight:300;line-height:1;letter-spacing:-.04em}
+.dial .t sup{font-size:.4em;vertical-align:top;position:relative;top:.3em}
+.dial .m{font-weight:700;font-size:.95rem;color:rgba(255,255,255,.8);margin-top:6px}
+.pm{display:flex;gap:14px;align-items:center}
+.pm button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font-size:1.6rem;cursor:pointer}
+.pm button:hover{background:rgba(255,255,255,.2)}
+.pm span{font-size:.88rem;color:rgba(255,255,255,.7)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero h1{min-height:0}}
+
+section.band{padding:clamp(70px,9vw,120px) 0}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem);letter-spacing:-.035em;line-height:1.02;margin:0 0 16px;font-weight:800}
+.sub{color:var(--mut);margin:0;max-width:36em;font-size:1.08rem}
+
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{padding:26px 22px;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.03em;color:var(--acc);transition:color .4s}
+.stats span{color:var(--mut);font-size:.92rem}
+@media(max-width:860px){.stats ul{grid-template-columns:1fr 1fr}.stats li{border-left:0;padding-left:0}}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 48px -24px rgba(11,27,46,.35)}
+.card .im{aspect-ratio:4/3;background:center/cover no-repeat}
+.card .b{padding:22px}
+.card h3{margin:0 0 10px;font-size:1.3rem;letter-spacing:-.02em}
+.card ul{margin:0;padding:0;list-style:none;color:var(--mut);font-size:.95rem}
+.card li{padding:5px 0;border-top:1px solid var(--line)}
+@media(max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+
+.rr{background:var(--ink);color:#fff}
+.rr .sub{color:rgba(255,255,255,.7)}
+.rr .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.age{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:clamp(24px,3vw,38px)}
+.age label{font-weight:700;display:block;margin-bottom:14px}
+.age output{display:block;font-size:3.4rem;font-weight:800;letter-spacing:-.04em;color:var(--acc);line-height:1;transition:color .4s}
+.age input[type=range]{width:100%;accent-color:var(--acc);margin:18px 0}
+.age .verdict{font-size:1.2rem;font-weight:700;margin:0 0 6px}
+.age .why{color:rgba(255,255,255,.72);margin:0}
+@media(max-width:860px){.rr .grid{grid-template-columns:1fr}}
+
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.plan .l{padding:clamp(28px,4vw,52px)}
+.plan .r{background:linear-gradient(135deg,var(--cool),var(--warm));color:#fff;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px}
+.plan li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.plan li::before{content:"\2713";color:var(--acc);font-weight:800}
+.plan .big{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+@media(max-width:860px){.plan{grid-template-columns:1fr}}
+
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:12px;margin-top:40px}
+.g{position:relative;border:0;padding:0;overflow:hidden;cursor:zoom-in;border-radius:16px;background:#dde3ea}
+.g .im{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .7s}
+.g:hover .im{transform:scale(1.06)}
+.g .cap{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.82rem;font-weight:700;padding:6px 10px;border-radius:999px}
+.g.w{grid-column:span 2}.g.t{grid-row:span 2}
+@media(max-width:860px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:160px}}
+
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rv{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.rv .st{color:#F5A623;letter-spacing:2px}
+.rv blockquote{margin:0;font-size:1.05rem;line-height:1.55}
+.rv figcaption{margin-top:auto;display:flex;flex-direction:column;font-size:.9rem;color:var(--mut)}
+.rv figcaption b{color:var(--ink)}
+@media(max-width:900px){.rvs{grid-template-columns:1fr}}
+
+.contact .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,80px)}
+.contact dl{margin:28px 0 0}
+.contact dt{color:var(--mut);font-size:.88rem;margin-top:16px}
+.contact dd{margin:2px 0 0;font-weight:700;font-size:1.1rem}
+.contact dd a{text-decoration:none}
+form.req{background:#fff;border-radius:22px;padding:clamp(22px,3vw,36px);border:1px solid var(--line)}
+@media(max-width:860px){.contact .grid{grid-template-columns:1fr}}
+footer{background:var(--ink);color:rgba(255,255,255,.7);padding:40px 0 80px;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+</style>
+</head>
+<body>
+
+<div class="alert">No heat or no AC? <b>Same-day service, 7 days a week.</b> Call 215-555-0177</div>
+<header><div class="wrap">
+  <a class="logo" href="#"><i aria-hidden="true"></i>Northpoint Heating &amp; Air</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#replace">Repair or replace</a><a href="#plan">Comfort Club</a><a href="#reviews">Reviews</a></nav>
+  <a class="btn primary" href="tel:+12155550177">Call 215-555-0177</a>
+</div></header>
+<main>
+<section class="hero">
+  <div class="bg" id="bg-cool" style="background-image:url('https://images.unsplash.com/photo-1682888813913-e13f18692019?w=2200&q=80&auto=format&fit=crop')" role="img" aria-label="Bright, cool kitchen"></div>
+  <div class="bg" id="bg-warm" style="background-image:url('https://images.unsplash.com/photo-1696814543664-3f5acf78349e?w=2200&q=80&auto=format&fit=crop');opacity:0" role="img" aria-label="Warm living room with a fireplace"></div>
+  <div class="tint"></div>
+  <div class="wrap">
+    <div>
+      <span class="mode"><i></i><span id="mode-txt">Just right</span></span>
+      <h1 id="hl">Comfort, all year long.</h1>
+      <p class="lede">Heating and air conditioning repair, replacement and maintenance across Philadelphia. Upfront prices, no surprises.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn primary" href="#contact">Schedule service</a><a class="btn white" href="tel:+12155550177">Call now</a></div>
+      <ul class="chips"><li><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 on Google (380 reviews)</li><li>Licensed &amp; insured</li><li>Upfront pricing</li></ul>
+    </div>
+    <div class="dial-wrap">
+      <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Thermostat. Try it: set a temperature" aria-valuemin="60" aria-valuemax="85" aria-valuenow="70">
+        <svg viewBox="0 0 300 300" aria-hidden="true"><path d="M 70.8 229.2 A 112 112 0 1 1 229.2 229.2" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14" stroke-linecap="round"/><path id="arc" d="M 70.8 229.2 A 112 112 0 1 1 229.2 229.2" fill="none" stroke="var(--acc)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="40 100" style="transition:stroke .4s"/><circle id="knob" r="13" fill="#fff"/></svg>
+        <div class="read"><span class="t" id="temp">70<sup>&deg;</sup></span><span class="m">Try it: drag the dial</span></div>
+      </div>
+      <div class="pm"><button type="button" id="dn" aria-label="Cooler">&minus;</button><span>Cooler or warmer</span><button type="button" id="up" aria-label="Warmer">+</button></div>
+    </div>
+  </div>
+</section>
+<div class="stats"><ul class="wrap">
+  <li><b>4.9 &#9733;</b><span>380 Google reviews</span></li>
+  <li><b>Same day</b><span>service, 7 days a week</span></li>
+  <li><b>10-year</b><span>parts &amp; labor warranty on new systems</span></li>
+  <li><b>Licensed</b><span>&amp; insured, PA HIC #PA000000</span></li>
+</ul></div>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>Every season, covered</h2>
+  <p class="sub">Repairs, new systems and maintenance for homes and small businesses.</p>
+  <div class="cards"><article class="card"><div class="im" style="background-image:url('https://images.unsplash.com/photo-1651474738521-efacfb201039?w=900&q=80&auto=format&fit=crop')" role="img" aria-label="Cooling"></div><div class="b"><h3>Cooling</h3><ul><li>AC repair & replacement</li><li>Heat pumps</li><li>Ductless mini-splits</li></ul></div></article><article class="card"><div class="im" style="background-image:url('https://images.unsplash.com/photo-1684757247653-4632fba0de96?w=900&q=80&auto=format&fit=crop')" role="img" aria-label="Heating"></div><div class="b"><h3>Heating</h3><ul><li>Furnace & boiler repair</li><li>Heat pump repair</li><li>New heating systems</li></ul></div></article><article class="card"><div class="im" style="background-image:url('https://images.unsplash.com/photo-1642749776312-aa42ce20c9f5?w=900&q=80&auto=format&fit=crop')" role="img" aria-label="Indoor air"></div><div class="b"><h3>Indoor air</h3><ul><li>Ductwork & sealing</li><li>Air purification</li><li>Humidity control</li></ul></div></article><article class="card"><div class="im" style="background-image:url('https://images.unsplash.com/photo-1759772238012-9d5ad59ae637?w=900&q=80&auto=format&fit=crop')" role="img" aria-label="Smart comfort"></div><div class="b"><h3>Smart comfort</h3><ul><li>Smart thermostats</li><li>Zoning</li><li>Mini-splits for rowhomes</li></ul></div></article></div>
+</div></section>
+
+<section class="band rr" id="replace"><div class="wrap grid">
+  <div><h2>Repair or replace?</h2><p class="sub">Move the slider to your system's age and get a straight answer. It's the same rule of thumb our technicians use.</p></div>
+  <div class="age">
+    <label for="age">How old is your system?</label>
+    <output id="age-out" for="age">9 years</output>
+    <input type="range" id="age" min="1" max="25" value="9">
+    <p class="verdict" id="verdict"></p><p class="why" id="why"></p>
+  </div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <div class="plan">
+    <div class="l"><h2>Comfort Club</h2><p class="sub">Our maintenance plan keeps your system running efficiently and puts you first in line.</p>
+      <ul><li>Two tune-ups a year, heating and cooling</li><li>Priority scheduling, even in heat waves</li><li>15% off repairs</li><li>No overtime charges</li></ul>
+      <a class="btn primary" href="#contact">Join Comfort Club</a></div>
+    <div class="r"><span class="big">0% APR</span><p style="margin:0;font-size:1.1rem">Financing available on new systems for qualified buyers. Ask about current utility rebates too.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>On the job</h2><p class="sub">Tap a photo to see it full size.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section class="band" id="reviews" style="padding-top:0"><div class="wrap">
+  <h2>4.9 stars from 380 neighbors</h2><span class="tag-sample">Sample reviews</span>
+  <div class="rvs"><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Our heat went out on the coldest night of the year. They were here in two hours and had it running before midnight.&rdquo;</blockquote><figcaption><b>Kevin M.</b><span>Furnace repair, Roxborough</span></figcaption></figure><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;They talked us out of a full replacement we didn't need. That honesty earned a customer for life.&rdquo;</blockquote><figcaption><b>Alicia W.</b><span>AC repair, South Philly</span></figcaption></figure><figure class="rv"><div class="st" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>&ldquo;Mini-splits on all three floors. Quiet, clean install, and our electric bill went down.&rdquo;</blockquote><figcaption><b>Tom & Jen B.</b><span>Ductless install, Northern Liberties</span></figcaption></figure></div>
+</div></section>
+
+<section class="band contact" id="contact" style="background:#fff"><div class="wrap grid">
+  <div><h2>Schedule service</h2><p class="sub">Tell us what's going on. We'll call to confirm a time, usually the same day.</p>
+    <dl><dt>Call or text</dt><dd><a href="tel:+12155550177">215-555-0177</a></dd><dt>Hours</dt><dd>7 days, 7 am to 9 pm</dd><dt>Service area</dt><dd>Philadelphia, Delaware &amp; Montgomery counties</dd></dl></div>
+  <form class="req" id="form" novalidate>
+  <label>Name<input name="name" autocomplete="name" required></label>
+  <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+  <label class="full">Email<input name="email" type="email" autocomplete="email"></label>
+  <label class="full">What do you need?<select name="service"><option>No heat</option><option>No AC</option><option>Tune-up</option><option>New system quote</option><option>Ductless mini-split</option><option>Indoor air quality</option><option>Something else</option></select></label>
+  <label class="full">Details<textarea name="message" placeholder="What's happening, how old the system is, best time to come"></textarea></label>
+  <button class="btn primary full" type="submit">Request service</button>
+  <p class="note full">Prefer to talk? Call 215-555-0177.</p>
+  <div class="ok" role="status"><b>Request sent</b><span>Thanks! We'll be in touch soon.</span><small>(Preview: this form gets connected to the owner's email at launch.)</small></div>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Northpoint Heating &amp; Air &middot; Philadelphia, PA</span><span>Licensed &amp; insured &middot; PA HIC #PA000000</span></div></footer>
+
+<aside class="demo" id="demo"><span>Sample website design by <b>Eli</b> &middot; <a href="tel:+19089102733">908-910-2733</a></span><button type="button" aria-label="Hide this note" id="demo-x">&times;</button></aside>
+<dialog class="lb" id="lb"><img id="lbimg" alt=""><p><span id="lbcap"></span><span class="nb"><button type="button" id="lbp" aria-label="Previous photo">&lsaquo; Prev</button><button type="button" id="lbn" aria-label="Next photo">Next &rsaquo;</button><button type="button" id="lbx">Close</button></span></p></dialog>
+<script>
+function U(id,w){return "https://images.unsplash.com/photo-"+id+"?w="+(w||1600)+"&q=80&auto=format&fit=crop"}
+document.getElementById("demo-x").onclick=function(){document.getElementById("demo").remove()};
+function gallery(boxId,items,cls){
+  var box=document.getElementById(boxId),lb=document.getElementById("lb"),cur=0;
+  function open(n){cur=(n+items.length)%items.length;var it=items[cur],im=document.getElementById("lbimg");im.src=U(it[0],2000);im.alt=it[1];document.getElementById("lbcap").textContent=it[1]+"  ("+(cur+1)+" of "+items.length+")";if(!lb.open)lb.showModal()}
+  items.forEach(function(it,n){var b=document.createElement("button");b.type="button";b.className=(cls||"g")+" "+(it[2]||"");b.setAttribute("aria-label","View larger: "+it[1]);
+    b.innerHTML='<span class="im" style="background-image:url(\''+U(it[0],1000)+'\')"></span><span class="cap"></span>';b.querySelector(".cap").textContent=it[1];
+    b.onclick=function(){open(n)};box.appendChild(b)});
+  document.getElementById("lbx").onclick=function(){lb.close()};
+  document.getElementById("lbp").onclick=function(){open(cur-1)};
+  document.getElementById("lbn").onclick=function(){open(cur+1)};
+  lb.onclick=function(e){if(e.target===lb)lb.close()};
+  lb.onkeydown=function(e){if(e.key==="ArrowLeft")open(cur-1);if(e.key==="ArrowRight")open(cur+1)};
+}
+function reqForm(id,phone){
+  var f=document.getElementById(id);if(!f)return;
+  f.addEventListener("submit",function(e){e.preventDefault();
+    var note=f.querySelector(".note");
+    if(!f.name.value.trim()||!f.phone.value.trim()){(f.name.value.trim()?f.phone:f.name).focus();note.textContent="Add your name and phone number so we can reach you.";return}
+    f.classList.add("sent")});
+}
+
+var T=70,root=document.documentElement,dial=document.getElementById("dial"),arc=document.getElementById("arc"),knob=document.getElementById("knob");
+function mix(a,b,t){a=a.match(/\w\w/g).map(function(h){return parseInt(h,16)});b=b.match(/\w\w/g).map(function(h){return parseInt(h,16)});return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(",")+")"}
+function render(){
+  var t=(T-60)/25;root.style.setProperty("--acc",mix("1D6FE0","F2622E",t));
+  document.getElementById("temp").innerHTML=Math.round(T)+"<sup>&deg;</sup>";
+  arc.setAttribute("stroke-dasharray",(t*100)+" 100");
+  var ang=(135+t*270)*Math.PI/180;knob.setAttribute("cx",150+112*Math.cos(ang));knob.setAttribute("cy",150+112*Math.sin(ang));
+  document.getElementById("bg-warm").style.opacity=Math.min(1,Math.max(0,(T-66)/10));
+  var m,h;if(T<=67){m="Cooling";h="Cool comfort, all summer long."}else if(T>=74){m="Heating";h="Warm when it counts."}else{m="Just right";h="Comfort, all year long."}
+  document.getElementById("mode-txt").textContent=m;document.getElementById("hl").textContent=h;dial.setAttribute("aria-valuenow",Math.round(T));dial.setAttribute("aria-valuetext",Math.round(T)+" degrees, "+m);
+}
+function setT(v){T=Math.max(60,Math.min(85,v));render()}
+document.getElementById("up").onclick=function(){setT(Math.round(T)+1)};
+document.getElementById("dn").onclick=function(){setT(Math.round(T)-1)};
+dial.addEventListener("keydown",function(e){if(e.key==="ArrowUp"||e.key==="ArrowRight"){setT(Math.round(T)+1);e.preventDefault()}if(e.key==="ArrowDown"||e.key==="ArrowLeft"){setT(Math.round(T)-1);e.preventDefault()}});
+var drag=false,touched=false;
+function fromPt(e){var r=dial.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,a=Math.atan2(y,x)*180/Math.PI;a=(a-135+360)%360;if(a>270)a=a>315?0:270;setT(60+a/270*25)}
+dial.addEventListener("pointerdown",function(e){drag=true;dial.setPointerCapture(e.pointerId);fromPt(e)});
+dial.addEventListener("pointermove",function(e){if(drag)fromPt(e)});
+dial.addEventListener("pointerup",function(){drag=false});
+render();
+(function demo(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var seq=[70,64,64,78,78,71],i=0;var iv=setInterval(function(){if(touched||i>=seq.length){clearInterval(iv);return}var from=T,to=seq[i++],t0=null;requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min((t-t0)/700,1);setT(from+(to-from)*p);if(p<1)requestAnimationFrame(s)})},1300)})();
+["pointerdown","keydown"].forEach(function(ev){dial.addEventListener(ev,function(){touched=true})});document.getElementById("up").addEventListener("click",function(){touched=true});document.getElementById("dn").addEventListener("click",function(){touched=true});
+var age=document.getElementById("age");
+function verdict(){var a=+age.value;document.getElementById("age-out").textContent=a+(a===1?" year":" years");var v,w;
+  if(a<8){v="Repair it.";w="A system this young usually has plenty of life left. Most problems are a fix, not a replacement."}
+  else if(a<15){v="It depends on the repair.";w="Rule of thumb: multiply the system's age by the repair cost. If that's over $5,000, replacing usually saves money."}
+  else{v="Start planning a replacement.";w="Past 15 years, efficiency drops and parts get harder to find. A new system can cut energy bills noticeably."}
+  document.getElementById("verdict").textContent=v;document.getElementById("why").textContent=w}
+age.addEventListener("input",verdict);verdict();
+gallery("gal",[["1679303777007-c6c4522beb02", "New condenser install", "w"], ["1621905251918-48416bd8575a", "Technician on a service call", "t"], ["1759772238012-9d5ad59ae637", "Ductless mini-split", ""], ["1651474738521-efacfb201039", "Outdoor AC unit", ""], ["1642749776312-aa42ce20c9f5", "Ductwork", "w"], ["1776860150250-757406c52438", "Heat pump install", ""], ["1785682118449-21da8825754d", "Commercial rooftop unit", ""]]);
+reqForm("form");
+</script>
+</body>
+</html>
